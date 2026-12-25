@@ -668,12 +668,18 @@
     }
 
     .bottom-bar a {
-      flex: 1;
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      white-space: nowrap;
       padding: 12px 10px;
       border-radius: 10px;
       font-weight: 700;
       font-size: 14px;
+      letter-spacing: -0.02em;
     }
 
     .bar-call {
@@ -684,6 +690,23 @@
     .bar-inquiry {
       background: var(--blue);
       color: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .bottom-bar {
+        padding-left: 12px;
+        padding-right: 12px;
+        gap: 8px;
+      }
+
+      .bottom-bar a {
+        padding: 12px 4px;
+        font-size: clamp(11px, 3.15vw, 13px);
+      }
+
+      .bar-call { flex-grow: 0.9; }
+
+      .bar-inquiry { flex-grow: 1.1; }
     }
 
     /* Video Cases Section */
@@ -811,18 +834,24 @@
       background: #0b1120;
     }
 
-    .video-region-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 3;
-      background: rgba(11, 31, 58, 0.88);
-      color: #fff;
+    .video-info .video-region-tag {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      background: var(--blue-soft);
+      color: #1552b8;
       font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 10px;
+      line-height: 1.4;
+      padding: 3px 10px;
       border-radius: 999px;
-      pointer-events: none;
+      letter-spacing: -0.01em;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .video-info .video-region-tag {
+        color: #7dd3fc;
+      }
     }
 
     .video-info {
@@ -959,6 +988,14 @@
     }
 
     .faq-answer strong { color: var(--text); }
+
+    .faq-answer .faq-lead {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
 
     footer a {
       color: var(--blue);
@@ -1176,12 +1213,12 @@
         </div>
         <div class="gallery-card">
           <div class="gallery-img-wrap">
-            <img src="site_3_visual_pipe.jpg" alt="욕실 천장 배관 근접 육안검사" />
+            <img src="site_3_visual_pipe.jpg" alt="욕실 천장 배관 누수 흔적 육안검사" />
             <span class="gallery-badge">육안검사 2</span>
           </div>
           <div class="gallery-cap">
-            <strong>오배수관·트랩 근접 점검</strong>
-            <span>천장 속 배관 이음부와 트랩 부속을 손으로 직접 확인</span>
+            <strong>욕실 천장 배관 누수 흔적 확인</strong>
+            <span>천장 내부 배관의 누수 흔적과 젖은 부위를 근접 육안으로 확인</span>
           </div>
         </div>
         <div class="gallery-card">
@@ -1365,8 +1402,8 @@
         <details class="faq-item">
           <summary>탐지·출동 비용이 궁금해요.</summary>
           <div class="faq-answer">
-            비용은 누수 유형과 공사 범위, 현장 구조에 따라 달라져 현장 확인 전에 금액을 단정해 말씀드리기 어렵습니다.
-            대신 작업을 시작하기 전에 <strong>(주)머큐리RNS 본사 표준 DREMS 견적</strong>으로 공정별 내역을 투명하게 먼저 안내해 드리며, 견적에 없는 항목을 나중에 더하는 <strong>과잉 청구는 하지 않습니다</strong>.
+            <strong class="faq-lead">출장비는 받지 않습니다.</strong>
+            현장 확인 후 실제 탐지·공사 범위가 정해지면 작업을 시작하기 전에 <strong>(주)머큐리RNS 본사 표준 DREMS 견적</strong>으로 공정별 내역을 투명하게 먼저 안내해 드리며, 견적에 없는 항목을 나중에 더하는 <strong>과잉 청구도 하지 않습니다.</strong>
           </div>
         </details>
         <details class="faq-item">
@@ -1573,9 +1610,9 @@
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
               </span>
             </button>
-            <span class="video-region-tag">${v.region} · ${v.duration}</span>
           </div>
           <div class="video-info">
+            <span class="video-region-tag">${v.region} · ${v.duration}</span>
             <strong>${v.title}</strong>
             <span>${v.desc}</span>
           </div>
